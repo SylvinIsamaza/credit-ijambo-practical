@@ -25,7 +25,7 @@ app.use(cors());
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, 
-  max: 10000, 
+  max: 1000, 
   message: 'Too many requests from this IP'
 });
 app.use(limiter);
@@ -45,8 +45,10 @@ app.get('/health', (req, res) => {
 
 
 app.listen(PORT, () => {
-   prisma.$connect().then(async () => {
+  prisma.$connect().then(async () => {
+    
     console.log("Connected to database")
+
     const { StartupService } = await import('./startup/init');
     await StartupService.initialize();
     NotificationService.initialize();
